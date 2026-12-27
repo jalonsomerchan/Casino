@@ -38,21 +38,33 @@ export default function Game(p: Props) {
         )
       }
     >
-      <div className="dealer" />
-      <label>
-        Crupier · {score(s.active ? s.house.slice(0, 1) : s.house).total}
-      </label>
-      <Cards list={s.house.length ? s.house : [-1, -1]} hide={s.active} />
+      <div className="bjDealer">
+        <div className="dealer" />
+        <label>
+          Crupier · {score(s.active ? s.house.slice(0, 1) : s.house).total}
+        </label>
+        <Cards list={s.house.length ? s.house : [-1, -1]} hide={s.active} />
+      </div>
       <h3>Blackjack paga 3 a 2</h3>
-      {!s.hands.length && <Cards list={[-1, -1]} />}
-      {s.hands.map((hand, i) => (
-        <div key={i}>
-          <label>
-            {s.turn === i ? "▶ " : ""}Tu mano · {score(hand).total}
-          </label>
-          <Cards list={hand} />
-        </div>
-      ))}
+      <div className="bjHands">
+        {[s.hands[0] ?? [-1, -1], s.hands[1]].map((hand, i) => (
+          <div
+            key={i}
+            className={"bjHand" + (hand ? "" : " gameReserved")}
+            aria-hidden={!hand}
+          >
+            {hand && (
+              <>
+                <label>
+                  {s.hands[i] && s.turn === i ? "▶ " : ""}
+                  Tu mano {s.hands[i] ? "· " + score(hand).total : ""}
+                </label>
+                <Cards list={hand} />
+              </>
+            )}
+          </div>
+        ))}
+      </div>
     </Table>
   );
 }

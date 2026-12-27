@@ -17,13 +17,18 @@ export default function Game(p: Props) {
         <Track p={p} />
       </div>
       <Pick items={horses} value={s.choice} set={choose} />
-      {!p.busy && s.draw.length > 0 && (
-        <label>
-          {s.draw
-            .map((n, i) => i + 1 + ". " + horses[n].split(" ")[0])
-            .join(" · ")}
-        </label>
-      )}
+      <label
+        className={
+          "raceResult" + (!p.busy && s.draw.length > 0 ? "" : " gameReserved")
+        }
+        aria-hidden={p.busy || !s.draw.length}
+      >
+        {!p.busy && s.draw.length > 0
+          ? s.draw
+              .map((n, i) => i + 1 + ". " + horses[n].split(" ")[0])
+              .join(" · ")
+          : ""}
+      </label>
     </Table>
   );
 }

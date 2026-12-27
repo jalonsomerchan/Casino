@@ -54,8 +54,11 @@ export default function Game(p: Props) {
         {s.draw.length}/90 · {s.line ? "¡Línea!" : ""}{" "}
         {s.draw.slice(-7).join(" ")}
       </label>
-      {t && (
-        <>
+      <div
+        className={"bingoTabs" + (t ? "" : " gameReserved")}
+        aria-hidden={!t}
+      >
+        {t && (
           <Pick
             items={s.tickets.map(
               (x, i) =>
@@ -68,26 +71,26 @@ export default function Game(p: Props) {
             value={s.turn}
             set={(i) => play("tab" + i)}
           />
-          <div className="ticket">
-            {t.map((n, i) => (
-              <button
-                key={i}
-                disabled={!s.active || !n}
-                className={
-                  s.marks.includes(n)
-                    ? "selected"
-                    : s.draw.includes(n)
-                      ? "ready"
-                      : ""
-                }
-                onClick={() => play(String(n))}
-              >
-                {n || ""}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+        )}
+      </div>
+      <div className={"ticket" + (t ? "" : " gameReserved")} aria-hidden={!t}>
+        {(t ?? seq(27).fill(0)).map((n, i) => (
+          <button
+            key={i}
+            disabled={!s.active || !n}
+            className={
+              s.marks.includes(n)
+                ? "selected"
+                : s.draw.includes(n)
+                  ? "ready"
+                  : ""
+            }
+            onClick={() => play(String(n))}
+          >
+            {n || ""}
+          </button>
+        ))}
+      </div>
       <div className="balls">
         {seq(90, 1).map((n) => (
           <span className={s.draw.includes(n) ? "ready" : ""} key={n}>

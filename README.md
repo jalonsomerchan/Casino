@@ -55,3 +55,5 @@ La altura del tablero se adapta al espacio visible del navegador mediante dvh y 
 Con la vista previa en el puerto 4183 ejecuta `node tests/mobile.mjs` y `node tests/dense.mjs`. Usa WEBKIT=1 para repetirlas en WebKit. Comprueban el tamaño del documento y los límites de los controles en varias orientaciones, incluidas manos divididas, cinco rivales y tres cartones.
 
 La prueba `node tests/slots-layout.mjs` mide las dimensiones y la posición de la máquina, la cabecera y los rodillos en siete tamaños de pantalla, durante el giro, los dos avances, el cobro y la modalidad clásica. La máquina reserva el espacio de los controles incluso cuando no se muestran; solo cambia de tamaño si cambia la pantalla.
+
+`node tests/stable-layout.mjs` comprueba la geometría del tablero y las zonas principales de los trece juegos al cambiar de estado, en cinco tamaños. En móvil la mesa reserva una altura estable para las fichas y acciones; los controles condicionales de juegos con varias fases conservan su propio espacio.

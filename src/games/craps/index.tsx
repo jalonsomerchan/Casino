@@ -15,11 +15,12 @@ export default function Game(p: Props) {
       <h3>
         {s.point ? "Punto · " + s.point : s.active ? "En juego" : "Salida"}
       </h3>
-      {s.active ? (
-        <label>{names[s.choice]} · Apuesta en curso</label>
-      ) : (
-        <Pick items={names} value={s.choice} set={choose} />
-      )}
+      <div className="crapsOptions">
+        <div className={s.active ? "gameReserved" : ""} aria-hidden={s.active}>
+          {!s.active && <Pick items={names} value={s.choice} set={choose} />}
+        </div>
+        {s.active && <label>{names[s.choice]} · Apuesta en curso</label>}
+      </div>
     </Table>
   );
 }

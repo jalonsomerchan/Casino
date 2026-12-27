@@ -33,27 +33,40 @@ export default function Game(p: Props) {
         )
       }
     >
-      {!s.active && (
-        <div className="botSettings">
-          <Pick
-            items={["2 bots", "3 bots", "4 bots", "5 bots"]}
-            value={s.choice}
-            set={choose}
-          />
-          <Pick
-            items={["Fácil", "Medio", "Difícil"]}
-            value={s.option}
-            set={(i) => play("opt" + i)}
-          />
-        </div>
-      )}
+      <div
+        className={"botSettings" + (s.active ? " gameReserved" : "")}
+        aria-hidden={s.active}
+      >
+        {!s.active && (
+          <>
+            <Pick
+              items={["2 bots", "3 bots", "4 bots", "5 bots"]}
+              value={s.choice}
+              set={choose}
+            />
+            <Pick
+              items={["Fácil", "Medio", "Difícil"]}
+              value={s.option}
+              set={(i) => play("opt" + i)}
+            />
+          </>
+        )}
+      </div>
       <div className="bots">
-        {s.players.slice(1).map((x, i) => (
-          <div key={i} style={{ opacity: x.fold ? 0.45 : 1 }}>
+        {Array.from(
+          { length: s.players.length ? s.players.length - 1 : s.choice + 2 },
+          (_, i) => s.players[i + 1],
+        ).map((x, i) => (
+          <div key={i} style={{ opacity: x?.fold ? 0.45 : 1 }}>
             <b>{["🧔", "👩🏻", "👨🏾", "👩🏼", "👨🏻"][i]}</b>
-            {s.dealer === i + 1 ? " D " : ""}
-            {x.name} · {x.fold ? "Fuera" : x.paid + " / " + x.left}
-            <Cards list={s.active || x.fold ? [-1, -1] : x.cards} />
+            <div className="botInfo">
+              {x && s.dealer === i + 1 ? "D " : ""}
+              {x?.name ?? ["Leo", "Eva", "Max", "Luz", "Sol"][i]}
+              <span>
+                {x ? (x.fold ? "Fuera" : x.paid + " / " + x.left) : "Preparado"}
+              </span>
+            </div>
+            <Cards list={!x || s.active || x.fold ? [-1, -1] : x.cards} />
           </div>
         ))}
       </div>

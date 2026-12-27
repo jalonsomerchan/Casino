@@ -277,9 +277,6 @@
   .blackjack .dealer {
     width: min(12cqh, 68px);
   }
-  .blackjack .felt:has(> div:nth-last-child(2) label) .cards {
-    --w: min(15cqw, 12cqh, 80px);
-  }
   .race .course {
     width: min(100%, 85cqh, 720px);
     flex: none;
@@ -665,29 +662,35 @@
   }
 }
 
-/* Slots reserve the largest control footprint, independent of the round.
-   The machine and reel geometry only change with the viewport. */
+/* Reserve the largest footer footprint for every mobile game.
+   The felt container is independent of the controls and results. */
 .slots .slotReserved {
   display: none;
 }
 @media (max-width: 1024px), (max-height: 700px) {
-  .room.slots {
+  .room {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) clamp(52px, 8dvh, 68px) clamp(108px, 14dvh, 128px);
+    grid-template-rows: minmax(0, 1fr) clamp(52px, 8dvh, 68px) clamp(
+        108px,
+        14dvh,
+        128px
+      );
   }
-  .room.slots .felt {
+  .room .felt {
     grid-row: 1;
     grid-column: 1;
     align-self: stretch;
+  }
+  .room.slots .felt {
     justify-content: flex-start;
   }
-  .room.slots .chips {
+  .room .chips {
     grid-row: 2;
     grid-column: 1;
     align-self: center;
   }
-  .room.slots .bar {
+  .room .bar {
     grid-row: 3;
     grid-column: 1;
     align-self: end;
@@ -744,20 +747,20 @@
   }
 }
 @media (orientation: landscape) and (max-height: 600px) {
-  .room.slots {
+  .room {
     grid-template-columns: minmax(0, 1fr) clamp(148px, 26vw, 245px);
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
-  .room.slots .felt {
+  .room .felt {
     grid-column: 1;
     grid-row: 1 / 3;
   }
-  .room.slots .chips {
+  .room .chips {
     grid-column: 2;
     grid-row: 1;
     align-self: end;
   }
-  .room.slots .bar {
+  .room .bar {
     grid-column: 2;
     grid-row: 2;
     align-self: start;
@@ -777,5 +780,417 @@
   }
   .room.slots .felt .slotPays {
     flex-basis: 18px;
+  }
+}
+
+.gameReserved {
+  display: none;
+}
+.bjDealer,
+.bjHands,
+.bjHand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.bjHand.gameReserved {
+  display: none;
+}
+.botInfo span {
+  display: block;
+}
+@media (max-width: 1024px), (max-height: 700px) {
+  /* Optional information gets a fixed slot rather than resizing the table. */
+  .room .gameReserved {
+    visibility: hidden;
+  }
+  .room:not(.slots) .bar .actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .room:not(.slots) .bar .actions > button {
+    flex: 1 1 0;
+    min-width: 65px;
+  }
+  .room .bar {
+    overflow: visible;
+  }
+  .room .felt > label {
+    flex: none;
+  }
+  .room .cards {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .room .card {
+    flex: 0 0 var(--w);
+    animation-name: mobileDeal;
+  }
+  .room .card.back {
+    animation-name: none;
+  }
+  .blackjack .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+    justify-items: center;
+    gap: 4px;
+  }
+  .blackjack .dealer,
+  .blackjack h3 {
+    display: none;
+  }
+  .blackjack .bjDealer,
+  .blackjack .bjHands {
+    width: 100%;
+    height: 100%;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+  }
+  .blackjack .bjDealer {
+    justify-content: center;
+  }
+  .blackjack .bjHands {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .blackjack .bjHand {
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .blackjack .bjHand.gameReserved {
+    display: flex;
+  }
+  .blackjack .cards {
+    --w: min(16cqw, 18cqh, 90px);
+    width: 100%;
+    gap: 2px;
+    margin: 0;
+  }
+  .blackjack .cards:has(:nth-child(5)) .card + .card {
+    margin-left: calc(var(--w) * -0.5);
+  }
+  .blackjack .cards:has(:nth-child(8)) .card + .card {
+    margin-left: calc(var(--w) * -0.75);
+  }
+  .texas .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      minmax(54px, 17%) minmax(0, 1.5fr) 18px minmax(0, 1fr)
+      18px minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .texas .botSettings {
+    width: 100%;
+    gap: 3px;
+    align-content: center;
+  }
+  .texas .botSettings.gameReserved {
+    display: grid;
+  }
+  .texas .botSettings .pick button {
+    min-height: 25px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  .texas .bots {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .texas .bots > div {
+    min-width: 0;
+  }
+  .texas .botInfo {
+    line-height: 1.2;
+    min-height: 24px;
+  }
+  .texas .bots .cards {
+    --w: min(6.5cqw, 7cqh, 36px);
+    gap: 1px;
+  }
+  .texas .bots .cards .card + .card {
+    margin-left: 1px;
+  }
+  .texas .felt > .cards {
+    --w: min(15cqw, 12cqh, 74px);
+    width: 100%;
+  }
+  .craps .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 28px minmax(82px, 30%);
+    justify-items: center;
+    align-items: center;
+  }
+  .craps .felt h3 {
+    margin: 0;
+  }
+  .craps .crapsOptions {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .crapsOptions > div,
+  .crapsOptions > label {
+    grid-area: 1/1;
+  }
+  .crapsOptions > .gameReserved {
+    display: block;
+  }
+  .craps .crapsOptions .pick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .craps .crapsOptions .pick button {
+    font-size: 12px;
+    min-height: 26px;
+    padding: 0 2px;
+  }
+  .bingo .felt {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) 20px 34px minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 3px;
+    justify-items: center;
+    align-items: center;
+  }
+  .bingo .bingoTabs {
+    width: 100%;
+  }
+  .bingo .bingoTabs.gameReserved {
+    display: block;
+  }
+  .bingo .ticket {
+    height: 100%;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .bingo .ticket.gameReserved {
+    display: grid;
+  }
+  .bingo .ticket button {
+    min-height: 0;
+  }
+  .bingo .balls {
+    height: 100%;
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    align-items: center;
+  }
+  .bingo .ball {
+    width: min(13cqh, 80px);
+    height: min(13cqh, 80px);
+    line-height: min(13cqh, 80px);
+  }
+  .bingo .drum {
+    padding: min(2cqh, 12px);
+  }
+  .bingo .bingoTabs .pick button {
+    min-height: 27px;
+  }
+  .keno .felt > label {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    flex: 0 0 44px;
+    line-height: 1.15;
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  .sicbo .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 20px 36px minmax(0, 1.5fr);
+    justify-items: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .sicbo .felt > .pick {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    max-height: none;
+  }
+  .sicbo .felt > .pick button {
+    min-height: 0;
+  }
+  .hilo .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 22px minmax(0, 0.5fr) minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+  }
+  .hilo .mini {
+    min-height: 0;
+    width: 100%;
+  }
+  .hilo .mini .cards {
+    --w: min(12cqw, 12cqh, 55px);
+  }
+  .race .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 76px 32px;
+    justify-items: center;
+    align-items: center;
+  }
+  .race .course {
+    width: min(100%, 58cqh, 720px);
+  }
+  .race .felt > .pick {
+    height: 100%;
+  }
+  .race .raceResult {
+    line-height: 1.1;
+    font-size: 12px;
+  }
+  .race .raceResult.gameReserved {
+    display: block;
+  }
+  .room.video .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr) 24px;
+    justify-items: center;
+    align-items: center;
+  }
+  .room.video .paytable {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .blackjack .cards {
+    --w: min(13cqw, 17cqh, 76px);
+  }
+  .texas .felt {
+    grid-template-rows:
+      30px minmax(0, 1.25fr) 15px minmax(0, 0.85fr)
+      15px minmax(0, 0.85fr);
+    gap: 2px;
+  }
+  .texas .botSettings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .texas .botSettings.gameReserved {
+    display: flex;
+  }
+  .texas .botSettings .pick button {
+    font-size: 10px;
+    min-height: 25px;
+    padding: 0 3px;
+  }
+  .texas .bots .cards {
+    --w: min(6cqw, 7cqh, 30px);
+  }
+  .texas .felt > .cards {
+    --w: min(12cqw, 11cqh, 65px);
+  }
+  .bingo .felt {
+    grid-template-columns: 60% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 18px 30px minmax(0, 1fr);
+  }
+  .bingo .balls {
+    grid-row: 1/5;
+    grid-column: 2;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .bingo .bingoTabs,
+  .bingo .ticket {
+    grid-column: 1;
+  }
+  .sicbo .felt {
+    grid-template-rows: minmax(0, 1fr) 18px 30px minmax(0, 1.5fr);
+  }
+  .sicbo .felt > .pick {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .race .felt {
+    grid-template-rows: minmax(0, 1fr) 64px 24px;
+    gap: 3px;
+  }
+  .race .course {
+    width: min(100%, 80cqh, 720px);
+  }
+  .room.video .felt {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 24px;
+  }
+  .room.video .paytable {
+    grid-area: 1 / 1 / 3 / 2;
+    font-size: 11px;
+  }
+  .room.video .cards {
+    grid-area: 1 / 2;
+    --w: min(8.5cqw, 17cqh, 55px);
+  }
+  .room.video .felt > label {
+    grid-area: 2 / 2;
+  }
+}
+@media (max-width: 1024px), (max-height: 700px) {
+  .craps .crapsOptions .pick {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .baccarat .felt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 44px;
+    align-items: center;
+    justify-items: center;
+  }
+  .baccarat .felt > div:not(.pick) {
+    width: 100%;
+  }
+  .baccarat .cards {
+    width: 100%;
+    --w: min(18cqw, 21cqh, 90px);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .room {
+    grid-template-rows: clamp(74px, 30dvh, 105px) minmax(0, 1fr);
+  }
+  .room .bar .actions .pick {
+    flex-wrap: nowrap;
+  }
+  .room .bar .actions .pick button {
+    min-width: 0;
+    padding: 0 3px;
+    white-space: normal;
+  }
+  .room.bingo .bar .actions .pick button {
+    flex: 1 1 0;
+    font-size: 10px;
+    min-height: 26px;
+  }
+  .craps .crapsOptions .pick {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .craps .crapsOptions .pick button {
+    font-size: 10px;
+    min-height: 26px;
+  }
+}
+
+@keyframes mobileDeal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotateY(80deg);
   }
 }
