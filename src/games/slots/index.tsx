@@ -35,16 +35,21 @@ export default function Game(p: Props) {
         )
       }
     >
-      {s.active && (
-        <div className="advanceStatus">
-          <span>
-            Avances <b>{s.nudges} / 2</b>
-          </span>
-          <span>
-            Mejor premio <b>{p.busy ? "…" : best}</b>
-          </span>
-        </div>
-      )}
+      <div
+        className={"advanceStatus" + (s.active ? "" : " slotReserved")}
+        aria-hidden={!s.active}
+      >
+        {s.active && (
+          <>
+            <span>
+              Avances <b>{s.nudges} / 2</b>
+            </span>
+            <span>
+              Mejor premio <b>{p.busy ? "…" : best}</b>
+            </span>
+          </>
+        )}
+      </div>
       <dialog
         className="modal gameDialog"
         ref={themes}
@@ -131,9 +136,16 @@ export default function Game(p: Props) {
             </div>
           ))}
         </div>
-        {s.active && s.nudges > 0 && (
-          <div className="nudgeControls">
-            {seq(3).map((i) => (
+        <div
+          className={
+            "nudgeControls" +
+            (s.active && s.nudges > 0 ? "" : " slotReserved")
+          }
+          aria-hidden={!(s.active && s.nudges > 0)}
+        >
+          {s.active &&
+            s.nudges > 0 &&
+            seq(3).map((i) => (
               <button
                 key={i}
                 disabled={p.busy}
@@ -143,16 +155,18 @@ export default function Game(p: Props) {
                 ↓ {symbols[s.reserve[i]]}
               </button>
             ))}
-          </div>
-        )}
+        </div>
       </div>
-      {s.active && (
-        <small>
-          {s.nudges
+      <small
+        className={"slotHint" + (s.active ? "" : " slotReserved")}
+        aria-hidden={!s.active}
+      >
+        {s.active
+          ? s.nudges
             ? "Toca una flecha para bajar ese símbolo."
-            : "Se conserva tu mejor tablero."}
-        </small>
-      )}
+            : "Se conserva tu mejor tablero."
+          : ""}
+      </small>
       <label className="slotPays">
         {symbols.map((v, i) => (
           <span key={v}>

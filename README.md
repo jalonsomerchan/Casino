@@ -53,3 +53,5 @@ Con la vista previa activa, ejecuta `node tests/upgrades.mjs` para comprobar los
 La altura del tablero se adapta al espacio visible del navegador mediante dvh y consultas de tamaño en src/mobile.css. La ayuda se abre desde el botón de interrogación. En tragaperras, toca el nombre de la máquina para cambiar de tema antes de girar. Las acciones pasan al lateral al girar el móvil.
 
 Con la vista previa en el puerto 4183 ejecuta `node tests/mobile.mjs` y `node tests/dense.mjs`. Usa WEBKIT=1 para repetirlas en WebKit. Comprueban el tamaño del documento y los límites de los controles en varias orientaciones, incluidas manos divididas, cinco rivales y tres cartones.
+
+La prueba `node tests/slots-layout.mjs` mide las dimensiones y la posición de la máquina, la cabecera y los rodillos en siete tamaños de pantalla, durante el giro, los dos avances, el cobro y la modalidad clásica. La máquina reserva el espacio de los controles incluso cuando no se muestran; solo cambia de tamaño si cambia la pantalla.
