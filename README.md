@@ -19,7 +19,7 @@ URL=http://127.0.0.1:4183/ OFFLINE=1 node tests/play.mjs
 
 ## Publicación en GitHub Pages
 
-El workflow `.github/workflows/deploy.yml` compila y publica `dist` al hacer push a `main` (también se puede iniciar manualmente desde Actions). En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. El dominio `casino.alon.one` está declarado en `public/CNAME`; añade en el DNS del proveedor un registro CNAME `casino` que apunte a `<usuario>.github.io` (sustituye `<usuario>` por el propietario de este repositorio). Si GitHub muestra una verificación de dominio, añade el registro TXT que indica en la configuración.
+El workflow `.github/workflows/deploy.yml` compila y publica `dist` al hacer push a `master` (también se puede iniciar manualmente desde Actions). En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. El dominio `casino.alon.one` está declarado en `public/CNAME`; añade en el DNS del proveedor un registro CNAME `casino` que apunte a `<usuario>.github.io` (sustituye `<usuario>` por el propietario de este repositorio). Si GitHub muestra una verificación de dominio, añade el registro TXT que indica en la configuración.
 
 La compilación del workflow usa la raíz `/`, adecuada para el dominio propio. Para una vista previa bajo la ruta de proyecto de Pages, ejecuta `GITHUB_PAGES=true npm run build`; en local, `npm run dev` conserva la raíz normal. Activa **Enforce HTTPS** cuando el certificado de Pages esté listo. El service worker y el manifiesto usan la base de Vite para funcionar también en una ruta de proyecto.
 
