@@ -1,3 +1,4 @@
+import { track, analyticsNotice } from "./analytics";
 import {
   lazy,
   Suspense,
@@ -100,12 +101,21 @@ export default function App() {
       return;
     }
     let delay = 0;
+    let started = false, completed = false;
     if (
       update((v) => {
         transact(v, id, run, a);
         delay = v.games[id].ms / v.speed;
+        started = v.games[id].round > s.round;
+        completed = v.history.length > d.history.length;
       })
     ) {
+      const variant = ids[id];
+      if (started) track('game_start', { variant, mode: 'normal' });
+      if (completed) {
+        track('game_end', { variant, mode: 'normal' });
+        track('round_complete', { variant, mode: 'normal' });
+      }
       setFlash(delay > 0);
       time(delay);
       sound(d.volume);
@@ -416,6 +426,7 @@ export default function App() {
                 <button onClick={() => show("Borrar todos los datos")}>
                   Reiniciar datos
                 </button>
+                <small>{analyticsNotice}</small>
               </>
             ) : modal === "Borrar todos los datos" ? (
               <>

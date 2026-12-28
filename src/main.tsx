@@ -1,8 +1,10 @@
+import { track } from './analytics.ts'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
+track('page_view')
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

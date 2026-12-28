@@ -57,3 +57,7 @@ Con la vista previa en el puerto 4183 ejecuta `node tests/mobile.mjs` y `node te
 La prueba `node tests/slots-layout.mjs` mide las dimensiones y la posición de la máquina, la cabecera y los rodillos en siete tamaños de pantalla, durante el giro, los dos avances, el cobro y la modalidad clásica. La máquina reserva el espacio de los controles incluso cuando no se muestran; solo cambia de tamaño si cambia la pantalla.
 
 `node tests/stable-layout.mjs` comprueba la geometría del tablero y las zonas principales de los trece juegos al cambiar de estado, en cinco tamaños. En móvil la mesa reserva una altura estable para las fichas y acciones; los controles condicionales de juegos con varias fases conservan su propio espacio.
+
+## Analítica anónima
+
+Analítica anónima: contamos visitas y partidas mediante eventos agregados. No utilizamos cookies, identificadores ni datos de cuenta. Se respeta No rastrear (DNT) y Global Privacy Control (GPC). Solo se envían eventos de uso en el dominio de producción; nunca se envían identificadores, URLs completas ni datos personales. No se guardan colas de reintentos. Solo se cuentan rondas virtuales, sin importes, apuestas, premios ni saldos.
